@@ -3,3 +3,42 @@
 /* 2026-12-01 layout fix: empty state (start screen) — center the companion and the conversation content vertically so the right column no longer leaves a large dead space in its upper area. Non-empty conversation layout is unchanged. */
 .aiz-message-panel-empty .aiz-companion{align-self:center;margin-top:0}
 .aiz-message-panel-empty .aiz-conversation{justify-content:center;justify-content:safe center}
+@media (max-width: 540px) {
+  .aiz-brand {
+    flex-basis: 100%;
+  }
+
+  .aiz-brand-copy {
+    flex: 1;
+  }
+
+  .aiz-brand-title-row > .quest-usage {
+    margin-inline-start: auto;
+    height: 30px;
+    /* Preserve the 20px title row and the toolbar's vertical position. */
+    margin-block-end: -10px;
+  }
+
+  .quest-usage-hud {
+    grid-template-rows: repeat(2, 1fr);
+  }
+
+  .quest-usage-caption {
+    line-height: 15px;
+  }
+
+  .quest-usage-route {
+    width: 30px;
+  }
+
+  .quest-usage-value {
+    width: 31px;
+  }
+}
+
+/* 2026-12-02 context line fix: on narrow screens the 120px cap cut "宮代町の案内・現在地は未設定" to "宮代町の案内・現在地は…". Allow up to 16em (160px at 10px) but never beyond the copy column. Desktop (>640px) is unchanged. */
+@media (max-width: 640px) {
+  .aiz-brand-context {
+    max-width: min(100%, 16em);
+  }
+}
